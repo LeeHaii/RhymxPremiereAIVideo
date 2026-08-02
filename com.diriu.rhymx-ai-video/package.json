@@ -1,0 +1,11 @@
+{
+  "name": "rhymx-premiere-ai-video-cep",
+  "version": "1.4.3",
+  "private": true,
+  "description": "Rhymx AI transcription, stock media and render automation for Adobe Premiere Pro",
+  "scripts": {
+    "test": "node tests/core.test.js && node tests/bootstrap.test.js && node tests/host.test.js && node tests/bridge.test.js && node tests/services.test.js && node tests/dom.test.js",
+    "check": "node --check js/core.js && node --check js/bridge.js && node --check js/node-services.js && node --check js/app.js && npm test",
+    "package": "powershell -ExecutionPolicy Bypass -File scripts/package.ps1"
+  }
+}

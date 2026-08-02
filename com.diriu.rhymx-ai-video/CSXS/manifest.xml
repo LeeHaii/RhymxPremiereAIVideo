@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtensionManifest Version="7.0"
+  ExtensionBundleId="com.diriu.rhymx-ai-video"
+  ExtensionBundleVersion="1.4.3"
+  ExtensionBundleName="Rhymx AI Video">
+  <ExtensionList>
+    <Extension Id="com.diriu.rhymx-ai-video.panel" Version="1.4.3" />
+  </ExtensionList>
+  <ExecutionEnvironment>
+    <HostList>
+      <Host Name="PPRO" Version="[22.0,99.9]" />
+    </HostList>
+    <LocaleList>
+      <Locale Code="All" />
+    </LocaleList>
+    <RequiredRuntimeList>
+      <RequiredRuntime Name="CSXS" Version="11.0" />
+    </RequiredRuntimeList>
+  </ExecutionEnvironment>
+  <DispatchInfoList>
+    <Extension Id="com.diriu.rhymx-ai-video.panel">
+      <DispatchInfo>
+        <Resources>
+          <MainPath>./index.html?v=1.4.3</MainPath>
+          <ScriptPath>./jsx/bootstrap.jsx</ScriptPath>
+          <CEFCommandLine>
+            <Parameter>--enable-nodejs</Parameter>
+            <Parameter>--allow-file-access-from-files</Parameter>
+            <Parameter>--allow-file-access</Parameter>
+          </CEFCommandLine>
+        </Resources>
+        <Lifecycle>
+          <AutoVisible>true</AutoVisible>
+        </Lifecycle>
+        <UI>
+          <Type>Panel</Type>
+          <Menu>Rhymx AI Video</Menu>
+          <Geometry>
+            <Size>
+              <Width>1180</Width>
+              <Height>760</Height>
+            </Size>
+            <MinSize>
+              <Width>420</Width>
+              <Height>520</Height>
+            </MinSize>
+            <MaxSize>
+              <Width>2400</Width>
+              <Height>1600</Height>
+            </MaxSize>
+          </Geometry>
+          <Icons />
+        </UI>
+      </DispatchInfo>
+    </Extension>
+  </DispatchInfoList>
+</ExtensionManifest>

@@ -1,0 +1,21 @@
+# Generated packages
+release/
+*.zip
+
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# Runtime and debug artifacts
+*.log
+*.part
+.tmp/
+tmp/
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

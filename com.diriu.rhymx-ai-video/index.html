@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rhymx AI Video</title>
+    <link rel="stylesheet" href="css/styles.css?v=1.4.3" />
+  </head>
+  <body>
+    <div id="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">R</div>
+          <div>
+            <strong>Rhymx</strong>
+            <span>AI Video for Premiere Pro</span>
+          </div>
+        </div>
+        <div class="project-pill" id="project-pill">
+          <span class="status-dot"></span>
+          <span id="project-context">Connecting to Premiere Pro…</span>
+        </div>
+        <button class="icon-button" id="refresh-context" title="Refresh Premiere context">↻</button>
+        <button class="button secondary compact" id="open-settings">Settings</button>
+      </header>
+
+      <div class="connection-banner hidden" id="connection-banner" role="alert">
+        <div>
+          <strong>Premiere connection needs attention</strong>
+          <span id="connection-message">Rhymx could not start its Premiere host bridge.</span>
+        </div>
+        <button class="button secondary compact" id="connection-details">Copy details</button>
+        <button class="button accent compact" id="retry-connection">Retry</button>
+      </div>
+
+      <nav class="primary-nav" aria-label="Rhymx workspaces">
+        <button class="nav-item active" data-view="transcript"><span>✦</span> Transcript &amp; Scenes</button>
+        <button class="nav-item" data-view="media"><span>▦</span> Media</button>
+      </nav>
+
+      <main>
+        <section class="view active" id="view-transcript">
+          <div class="workspace-grid">
+            <aside class="panel source-panel">
+              <div class="panel-heading">
+                <div><span class="eyebrow">01</span><h2>Transcribe</h2></div>
+              </div>
+              <p class="muted">Use a media file, a selected Project-panel item, or export the active sequence with your audio-only preset.</p>
+
+              <div class="source-actions">
+                <button class="source-card" id="choose-source-file">
+                  <span class="source-icon">＋</span>
+                  <span><strong>Choose file</strong><small>Audio or video</small></span>
+                </button>
+                <button class="source-card" id="use-project-selection">
+                  <span class="source-icon">◎</span>
+                  <span><strong>Project selection</strong><small>Selected media item</small></span>
+                </button>
+                <button class="source-card" id="export-sequence-audio">
+                  <span class="source-icon">⇥</span>
+                  <span><strong>Active sequence</strong><small>Export audio with EPR</small></span>
+                </button>
+              </div>
+
+              <div class="audio-drop-zone" id="audio-drop-zone" tabindex="0" role="button" aria-label="Drop an audio or video file to transcribe">
+                <span class="drop-icon">&#8681;</span>
+                <strong>Drop audio here</strong>
+                <small>WAV, MP3, M4A, AAC, FLAC, MP4, MOV, MKV</small>
+              </div>
+
+              <div class="file-chip empty" id="source-file-chip">
+                <span class="file-type">WAV</span>
+                <div><strong>No source selected</strong><small>Choose a source above</small></div>
+              </div>
+
+              <button class="button secondary full" id="place-voiceover" disabled>Place voiceover on A1</button>
+
+              <label class="field">
+                <span>Transcription model</span>
+                <select id="transcription-model">
+                  <option value="whisper-large-v3-turbo">Whisper Large V3 Turbo</option>
+                  <option value="whisper-large-v3">Whisper Large V3 (accuracy)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Language hint</span>
+                <input id="language-hint" placeholder="Auto detect (or en, vi, fr…)" />
+              </label>
+
+              <button class="button primary full" id="start-transcription">Transcribe with Groq</button>
+              <div class="progress-block hidden" id="transcription-progress">
+                <div><span id="progress-message">Preparing…</span><span id="progress-percent">0%</span></div>
+                <div class="progress-track"><i id="progress-bar"></i></div>
+              </div>
+              <div class="callout subtle">
+                <strong>Premiere owns the edit</strong>
+                <span>Rhymx only creates captions, markers, graphics, bins, and placed scene media.</span>
+              </div>
+            </aside>
+
+            <section class="panel scenes-panel">
+              <div class="panel-heading scenes-heading">
+                <div>
+                  <span class="eyebrow">02</span>
+                  <h2>Video scenes</h2>
+                  <p id="scene-summary">No transcript loaded</p>
+                </div>
+                <div class="toolbar wrap">
+                  <button class="button secondary compact" id="create-markers">Markers</button>
+                  <button class="button secondary compact" id="create-captions">Caption track</button>
+                  <button class="button secondary compact" id="create-text">Text elements</button>
+                  <button class="button accent compact" id="auto-match">Match Pexels</button>
+                  <button class="button primary compact" id="place-scenes">Download &amp; place</button>
+                </div>
+              </div>
+              <div class="scene-list-header">
+                <span>Time</span><span>Transcript / search phrases</span><span>Matched visual</span><span></span>
+              </div>
+              <div class="scene-list empty-state" id="scene-list">
+                <div class="empty-illustration">✦</div>
+                <h3>Your AI scene plan appears here</h3>
+                <p>Transcribe a voiceover to create timed text and stock-footage scenes.</p>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-media">
+          <div class="panel media-workspace">
+            <div class="panel-heading media-heading">
+              <div><span class="eyebrow">MEDIA PANEL</span><h2>Search, download &amp; import</h2><p>Downloads are saved beside the .prproj under Media/&lt;source&gt; and imported into the matching Premiere bin.</p></div>
+              <div class="toolbar">
+                <button class="button secondary" id="import-local">Import local media</button>
+                <select id="local-category" class="compact-select" title="Destination bin">
+                  <option value="Local">Media/Local</option>
+                  <option value="Music">Media/Music</option>
+                  <option value="SFX">Media/SFX</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="media-tabs" id="media-tabs">
+              <button class="active" data-provider="Pexels Videos">Pexels videos</button>
+              <button data-provider="Pexels Images">Pexels images</button>
+              <button data-provider="DuckDuckGo">DuckDuckGo</button>
+              <button data-provider="Youtube">YouTube</button>
+            </div>
+            <div class="media-search-row">
+              <input id="media-search-query" placeholder="Search cinematic footage, photos, or YouTube…" />
+              <div class="youtube-trim hidden" id="youtube-trim-controls">
+                <label title="Preview begins here; downloads use the live preview time when available">Start <input id="youtube-start" type="number" min="0" step="0.1" value="0" /></label>
+                <label>Duration <input id="youtube-duration" type="number" min="0.25" step="0.25" value="5" /></label>
+              </div>
+              <button class="button accent" id="media-search">Search</button>
+            </div>
+            <div class="media-replace-bar hidden" id="media-replace-bar">
+              <div><strong id="media-replace-title">Choose replacement media</strong><span id="media-replace-text"></span></div>
+              <button class="button secondary compact" id="cancel-media-replace">Cancel</button>
+            </div>
+            <div class="media-grid empty-state" id="media-results">
+              <div class="empty-illustration">▦</div>
+              <h3>Search the media sources from one panel</h3>
+              <p>Pexels videos and images, DuckDuckGo images, YouTube trims, and local media remain available.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <div class="modal-backdrop hidden" id="settings-modal">
+      <section class="modal">
+        <div class="modal-header"><div><span class="eyebrow">CONFIGURATION</span><h2>Rhymx settings</h2></div><button class="icon-button" id="close-settings">×</button></div>
+        <div class="settings-grid">
+          <label class="field"><span>Groq API key</span><input id="setting-groq" type="password" autocomplete="off" placeholder="gsk_…" /></label>
+          <label class="field"><span>Pexels API key</span><input id="setting-pexels" type="password" autocomplete="off" /></label>
+          <label class="field"><span>YouTube Data API key</span><input id="setting-youtube" type="password" autocomplete="off" /></label>
+          <div class="project-storage-note wide"><strong>Project-local media</strong><span>Rhymx automatically uses the folder containing the active Premiere project: Media/Pexels Videos, Media/Youtube, Media/Transcripts, and other source folders.</span></div>
+          <label class="field wide"><span>Audio-only export preset (.epr)</span><div class="browse-field"><input id="setting-audio-preset" readonly /><button data-picker="audio-preset">Browse</button></div><small>Required only when transcribing the active sequence.</small></label>
+          <label class="field wide"><span>Text element MOGRT (.mogrt)</span><div class="browse-field"><input id="setting-mogrt" readonly /><button data-picker="mogrt">Browse</button></div><small>The template needs an editable property named “Text” or “Source Text”.</small></label>
+          <label class="field"><span>Scene video track (V)</span><input id="setting-video-track" type="number" min="1" step="1" value="1" /></label>
+          <label class="field"><span>Text graphics track (V)</span><input id="setting-text-track" type="number" min="1" step="1" value="2" /></label>
+          <label class="field"><span>Voiceover audio track (A)</span><input id="setting-voiceover-track" type="number" min="1" step="1" value="1" /></label>
+        </div>
+        <div class="security-note">API keys are kept in the current Windows user's Rhymx application-data folder and are never written into the Premiere project.</div>
+        <div class="modal-actions"><button class="button secondary" id="cancel-settings">Cancel</button><button class="button primary" id="save-settings">Save settings</button></div>
+      </section>
+    </div>
+
+    <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+    <script src="js/vendor/CSInterface.js?v=1.4.3"></script>
+    <script src="js/core.js?v=1.4.3"></script>
+    <script src="js/bridge.js?v=1.4.3"></script>
+    <script src="js/node-services.js?v=1.4.3"></script>
+    <script src="js/app.js?v=1.4.3"></script>
+  </body>
+</html>
